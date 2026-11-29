@@ -1,0 +1,49 @@
+{
+  "brand": "Qalam Press",
+  "tagline": "Fast Digital Web Engineering Journal",
+  "nav": {
+    "home": "Front Page",
+    "essays": "Full Essays",
+    "about": "Charter"
+  },
+  "hero": {
+    "badge": "Bilingual Edition · Built with Resux",
+    "title": "Essays on fast HTML, calm typography, and web craft.",
+    "lede": "Zero visual shift, pre-rendered articles, topic filtering, and an interactive reading list powered by Resux resumable handlers.",
+    "readEssays": "Read All Essays →"
+  },
+  "topics": {
+    "all": "All Topics",
+    "architecture": "Architecture",
+    "performance": "Performance",
+    "rtl": "RTL Design",
+    "seo": "Technical SEO"
+  },
+  "actions": {
+    "save": "Save to List",
+    "saved": "Saved ✓",
+    "clearSaved": "Clear List",
+    "readMore": "Read full essay →",
+    "minRead": "min read"
+  },
+  "readingList": {
+    "title": "Your Reading List",
+    "empty": "Save any essay card to bookmark it while browsing.",
+    "count": "{count} saved"
+  },
+  "essaysPage": {
+    "title": "Complete Editorial Essays",
+    "lede": "Readable long-form engineering notes in clean column width with zero layout shift."
+  },
+  "about": {
+    "title": "About Qalam Press",
+    "lede": "An open-source bilingual publishing demonstration built on Resux by Mahmoud Abdelrahman & Ruxio.",
+    "p1": "News and publishing sites frequently lose mobile readers under heavy client ad scripts, font flashes, and shifting layouts.",
+    "p2": "Qalam Press demonstrates calm, static-fast HTML delivery via Resux with native Arabic RTL (/ar) and English (/), Schema.org Blog metadata, and interactive reading bookmarks.",
+    "repo": "Source on GitHub →",
+    "studio": "Ruxio Studio →"
+  },
+  "footer": {
+    "copy": "© 2026 Qalam Press — Open-source Resux publishing showcase by Ruxio."
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__resux/
+
+Sitemap: https://qalam-press.vercel.app/sitemap.xml
