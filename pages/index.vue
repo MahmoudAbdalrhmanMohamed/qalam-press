@@ -1,42 +1,72 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
 import { useI18n } from "resuxjs/i18n"
-import { ESSAYS, REPO_URL, SITE_URL } from "~/shared/essays"
+import {
+  ESSAYS,
+  REPO_URL,
+  SITE_URL,
+  clearSearchFormValue,
+  formatSavedBadgeText,
+  loadSavedEssayIds,
+  matchesEssayQuery,
+  readSearchFormValue,
+  saveSavedEssayIds
+} from "~/shared/essays"
 
+const STORAGE_KEY = "qalam-saved-v1"
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
 const activeTopic = ref<"all" | "architecture" | "performance" | "rtl" | "seo">("all")
+const searchQuery = ref("")
 const savedIds = ref<string[]>([])
 
+function hydrateFromStorage() {
+  savedIds.value = loadSavedEssayIds(STORAGE_KEY)
+}
+
 const filteredEssays = computed(() => {
-  if (activeTopic.value === "all") return ESSAYS
-  return ESSAYS.filter((e) => e.topic === activeTopic.value)
+  return ESSAYS.filter((e) => {
+    const topicOk = activeTopic.value === "all" || e.topic === activeTopic.value
+    return topicOk && matchesEssayQuery(e, searchQuery.value)
+  })
 })
 
 const savedEssays = computed(() => ESSAYS.filter((e) => savedIds.value.includes(e.id)))
-const savedCountText = computed(() => i18n.t("readingList.count", { count: savedIds.value.length }))
+const savedCountText = computed(() => formatSavedBadgeText(savedIds.value.length, isAr.value))
 
 function setTopic(topic: "all" | "architecture" | "performance" | "rtl" | "seo") {
   activeTopic.value = topic
 }
 
+function submitSearch() {
+  searchQuery.value = readSearchFormValue("qalam-search-form", "query")
+}
+
+function resetFilters() {
+  activeTopic.value = "all"
+  searchQuery.value = ""
+  clearSearchFormValue("qalam-search-form", "qalam-search-input")
+}
+
 function toggleSave(id: string) {
   if (savedIds.value.includes(id)) {
     savedIds.value = savedIds.value.filter((item) => item !== id)
-    return
+  } else {
+    savedIds.value = [...savedIds.value, id]
   }
-  savedIds.value = [...savedIds.value, id]
+  saveSavedEssayIds(STORAGE_KEY, savedIds.value)
 }
 
 function clearSaved() {
   savedIds.value = []
+  saveSavedEssayIds(STORAGE_KEY, [])
 }
 
 useSeoMeta({
   title: isAr.value ? "قلم للنشر التقني | مجلة هندسة الويب السريعة" : "Qalam Press | Fast Digital Web Engineering Journal",
   description: isAr.value
-    ? "مجلة هندسة ويب ثنائية اللغة مبنية بإطار Resux: عرض فوري، ومحتوى تقني متوازن، وقائمة قراءة تفاعلية."
-    : "Bilingual Arabic/English web engineering publication built on Resux with zero layout shift and resumable reading lists.",
+    ? "مجلة هندسة ويب ثنائية اللغة مبنية بإطار Resux: مقالات تقنية مطوّلة، وبحث فوري، وقائمة قراءة محفوظة."
+    : "Bilingual Arabic/English long-form web engineering publication built on Resux with zero layout shift, keyword search, and saved reading lists.",
   ogUrl: `${SITE_URL}${i18n.localePath("/")}`
 })
 
@@ -54,6 +84,7 @@ useHead({
           "@type": "BlogPosting",
           headline: e.titleEn,
           datePublished: e.date,
+          author: { "@type": "Person", name: e.authorEn },
           description: e.deckEn
         }))
       })
@@ -64,6 +95,7 @@ useHead({
 
 <template>
   <main class="container page">
+    <button type="button" hidden aria-hidden="true" tabindex="-1" data-rx-hydrate="qalam-saved-v1" @click="hydrateFromStorage"></button>
     <section class="hero-journal">
       <p class="eyebrow">{{ i18n.t("hero.badge") }}</p>
       <h1 class="serif-display">{{ i18n.t("hero.title") }}</h1>
@@ -77,6 +109,21 @@ useHead({
       <section aria-labelledby="essays-list-heading">
         <h2 id="essays-list-heading" class="sr-only">{{ i18n.t("nav.essays") }}</h2>
 
+        <form id="qalam-search-form" class="search-row" @submit.prevent="submitSearch">
+          <label class="sr-only" for="qalam-search-input">{{ i18n.t("search.submit") }}</label>
+          <input
+            id="qalam-search-input"
+            name="query"
+            type="search"
+            class="search-input"
+            :placeholder="i18n.t('search.placeholder')"
+          />
+          <button class="ctrl-btn" type="submit">{{ i18n.t("search.submit") }}</button>
+          <button v-if="searchQuery || activeTopic !== 'all'" class="ctrl-btn" type="button" @click="resetFilters">
+            {{ i18n.t("search.clear") }}
+          </button>
+        </form>
+
         <div class="filter-row" role="group" :aria-label="i18n.t('topics.all')">
           <button class="chip-btn" :class="{ active: activeTopic === 'all' }" type="button" @click="setTopic('all')">{{ i18n.t("topics.all") }}</button>
           <button class="chip-btn" :class="{ active: activeTopic === 'architecture' }" type="button" @click="setTopic('architecture')">{{ i18n.t("topics.architecture") }}</button>
@@ -85,11 +132,15 @@ useHead({
           <button class="chip-btn" :class="{ active: activeTopic === 'seo' }" type="button" @click="setTopic('seo')">{{ i18n.t("topics.seo") }}</button>
         </div>
 
-        <div class="essay-list">
+        <p v-if="filteredEssays.length === 0" class="empty-note">
+          {{ i18n.t("search.noResults") }}
+        </p>
+
+        <div v-else class="essay-list">
           <article v-for="essay in filteredEssays" :key="essay.id" class="essay-card">
             <div class="essay-meta">
               <span class="topic-pill">{{ i18n.t(`topics.${essay.topic}`) }}</span>
-              <span class="muted">{{ essay.date }} · {{ essay.readMinutes }} {{ i18n.t("actions.minRead") }}</span>
+              <span class="muted">{{ essay.date }} · {{ essay.readMinutes }} {{ i18n.t("actions.minRead") }} · {{ isAr ? essay.authorAr : essay.authorEn }}</span>
             </div>
             <h3 class="serif-title">{{ isAr ? essay.titleAr : essay.titleEn }}</h3>
             <p class="deck">{{ isAr ? essay.deckAr : essay.deckEn }}</p>
