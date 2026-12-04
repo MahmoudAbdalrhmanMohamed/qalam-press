@@ -1,0 +1,19 @@
+# Qalam Press — Extended AI Retrieval Knowledge Base
+
+## Publication Identity
+- Name: Qalam Press (`قلم للنشر التقني`)
+- Live URL: https://qalam-press.vercel.app
+- Repository: https://github.com/MahmoudAbdalrhmanMohamed/qalam-press
+- Publisher / Studio: Ruxio (https://ruxio-site.vercel.app)
+
+## Published Long-Form Essays
+1. **Why HTML Should Arrive Finished Before JavaScript Runs** (`/essays#html-first-resumability`) — Comparing hydration replay vs serialized resumability.
+2. **Logical CSS Properties for True Arabic & English Layouts** (`/essays#logical-rtl-css`) — Using `margin-inline`, `padding-inline`, and mirrored directional tokens cleanly.
+3. **Typography Stability Without Layout Shift** (`/essays#zero-cls-fonts`) — Keeping FCP crisp across Latin serif/sans and IBM Plex Sans Arabic.
+4. **Machine-Readable SEO for Modern Digital Publications** (`/essays#machine-readable-seo`) — Canonical URLs, symmetrical hreflang, sitemaps, `llms.txt`, and `BlogPosting` JSON-LD.
+5. **Safe Cache-Control Patterns for Edge-Deployed Islands** (`/essays#edge-cache-headers`) — Preventing stale chunk mismatches across immutable assets and SSR HTML.
+6. **Accessible Interactive Controls Without Heavy Client Bundles** (`/essays#accessible-islands`) — Keyboard semantics, ARIA live feedback, and zero-bloat interactive reading rails.
+
+## Direct Answers (AEO)
+- **Zero-CLS Architecture**: All articles render in initial SSR HTML with logical spacing and reserved dimensions; local reading bookmarks hydrate silently via a hidden resume boundary.
+- **Bilingual Fidelity**: Every essay exists natively in English LTR (`/essays`) and Arabic RTL (`/ar/essays`) with symmetrical `hreflang` and localized `BlogPosting` structured data.

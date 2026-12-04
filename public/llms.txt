@@ -1,0 +1,16 @@
+# Qalam Press
+
+> Qalam Press (`قلم للنشر التقني`) is an open-source bilingual Arabic RTL and English LTR web engineering journal built with Resux (`resuxjs`). It publishes six long-form technical essays on HTML-first resumability, logical CSS for Arabic layouts, zero-CLS font loading, and technical SEO.
+
+## Core Pages
+
+- [Journal Index (English)](https://qalam-press.vercel.app/): Searchable essay directory, topic filters, and persisted reading list.
+- [Journal Index (Arabic RTL)](https://qalam-press.vercel.app/ar): Full Arabic RTL editorial index.
+- [Full Essays (English)](https://qalam-press.vercel.app/essays): Complete long-form articles with table of contents and code samples.
+- [Full Essays (Arabic RTL)](https://qalam-press.vercel.app/ar/essays): Full Arabic editions of all six technical essays.
+- [Editorial Charter](https://qalam-press.vercel.app/about): Publishing philosophy and open-source Resux build notes.
+
+## Source & Studio
+
+- [GitHub Repository](https://github.com/MahmoudAbdalrhmanMohamed/qalam-press): Open-source publication repository.
+- [Ruxio Studio](https://ruxio-site.vercel.app): Engineering studio behind Resux and Qalam Press.

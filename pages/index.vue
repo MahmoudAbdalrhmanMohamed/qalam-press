@@ -3,8 +3,6 @@ import { computed, ref } from "vue"
 import { useI18n } from "resuxjs/i18n"
 import {
   ESSAYS,
-  REPO_URL,
-  SITE_URL,
   clearSearchFormValue,
   formatSavedBadgeText,
   loadSavedEssayIds,
@@ -12,6 +10,7 @@ import {
   readSearchFormValue,
   saveSavedEssayIds
 } from "~/shared/essays"
+import { QALAM_FAQS, buildQalamSeo } from "~/shared/seo"
 
 const STORAGE_KEY = "qalam-saved-v1"
 const i18n = useI18n()
@@ -62,35 +61,20 @@ function clearSaved() {
   saveSavedEssayIds(STORAGE_KEY, [])
 }
 
-useSeoMeta({
+const seo = buildQalamSeo({
+  routeKey: "home",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "قلم للنشر التقني | مجلة هندسة الويب السريعة" : "Qalam Press | Fast Digital Web Engineering Journal",
   description: isAr.value
     ? "مجلة هندسة ويب ثنائية اللغة مبنية بإطار Resux: مقالات تقنية مطوّلة، وبحث فوري، وقائمة قراءة محفوظة."
     : "Bilingual Arabic/English long-form web engineering publication built on Resux with zero layout shift, keyword search, and saved reading lists.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/")}`
+  keywords: "Qalam Press, web engineering journal, Resux publishing, Arabic RTL typography, Technical SEO, zero CLS",
+  path: i18n.localePath("/"),
+  ogImageAlt: isAr.value ? "قلم للنشر التقني — مجلة هندسة الويب" : "Qalam Press — Bilingual Web Engineering Journal"
 })
 
-useHead({
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        name: "Qalam Press",
-        url: SITE_URL,
-        sameAs: [REPO_URL],
-        blogPost: ESSAYS.map((e) => ({
-          "@type": "BlogPosting",
-          headline: e.titleEn,
-          datePublished: e.date,
-          author: { "@type": "Person", name: e.authorEn },
-          description: e.deckEn
-        }))
-      })
-    }
-  ]
-})
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>
@@ -179,5 +163,16 @@ useHead({
         </button>
       </aside>
     </div>
+
+    <section class="faq-section" aria-labelledby="qalam-faq-heading">
+      <h2 id="qalam-faq-heading" class="serif-title">{{ isAr ? "إجابات سريعة عن النشر الهندسي" : "Editorial Architecture Q&A" }}</h2>
+      <p class="muted">{{ isAr ? "مبادئ بناء مجلة قلم بدون إزاحة تخطيط ومعايير السيو الآلي وGEO." : "Direct answers on Qalam Press zero-CLS publishing, bilingual editions, and Schema.org indexing." }}</p>
+      <div class="faq-grid">
+        <article v-for="faq in QALAM_FAQS" :key="faq.id" class="faq-card">
+          <h3>{{ isAr ? faq.qAr : faq.qEn }}</h3>
+          <p>{{ isAr ? faq.aAr : faq.aEn }}</p>
+        </article>
+      </div>
+    </section>
   </main>
 </template>

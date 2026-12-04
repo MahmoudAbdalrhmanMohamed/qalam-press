@@ -1,3 +1,49 @@
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-ar-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-ar-600.woff2") format("woff2");
+  unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-ar-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face {
+  font-family: "PlexAr-Fallback";
+  src: local("Tahoma"), local("Arial");
+  size-adjust: 89.5%;
+  line-gap-override: 0%;
+}
 :root {
   --bg: #faf7f2;
   --surface: #ffffff;
@@ -19,7 +65,10 @@ html[data-theme="dark"] {
   --accent-ink: #121110;
 }
 * { box-sizing: border-box; }
-html { font-family: Inter, "IBM Plex Sans Arabic", system-ui, sans-serif; }
+html { font-family: Inter, "IBM Plex Sans Arabic", "PlexAr-Fallback", system-ui, sans-serif; }
+html[lang="ar"] { font-family: "IBM Plex Sans Arabic", Inter, "PlexAr-Fallback", Tahoma, sans-serif; }
+html[lang="ar"] .serif-display { line-height: 1.26; }
+code, pre, .code-box { font-family: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace; }
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.68; }
 a { color: inherit; }
 button, input { font: inherit; }
@@ -38,7 +87,7 @@ button { cursor: pointer; }
 .main-nav a { text-decoration: none; color: var(--muted); }
 .main-nav a:hover { color: var(--accent); }
 .nav-controls { display: flex; gap: .55rem; }
-.ctrl-btn { padding: .42rem .85rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 600; min-height: 40px; }
+.ctrl-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 4.8rem; padding: .42rem .85rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 600; min-height: 40px; }
 .ctrl-btn:hover { border-color: var(--accent); }
 .page { padding-block: 3rem 4.5rem; }
 .narrow { max-width: 780px; }
@@ -46,7 +95,7 @@ button { cursor: pointer; }
 .eyebrow { margin: 0 0 .6rem; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 .serif-display { font-family: Newsreader, "IBM Plex Sans Arabic", Georgia, serif; margin: 0 0 .9rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.025em; }
 .serif-title { font-family: Newsreader, "IBM Plex Sans Arabic", Georgia, serif; margin: 0 0 .6rem; font-size: 1.55rem; line-height: 1.25; }
-.lede { font-size: 1.14rem; color: var(--muted); margin: 0; max-width: 62ch; }
+.lede { font-size: 1.14rem; color: var(--muted); margin: 0; max-width: 42rem; }
 .muted { color: var(--muted); font-size: .9rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.35rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.2rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; text-decoration: none; }
@@ -89,8 +138,14 @@ button { cursor: pointer; }
 .longform-article { padding-bottom: 2.25rem; border-bottom: 1px solid var(--line); }
 .essay-section { margin-top: 1.5rem; }
 .essay-section h3 { margin: 0 0 .6rem; font-size: 1.18rem; color: var(--ink); }
-.body-para { margin: 0 0 .95rem; color: var(--ink); max-width: 66ch; }
+.body-para { margin: 0 0 .95rem; color: var(--ink); max-width: 44rem; }
 .code-box { margin: 1rem 0 0; padding: 1rem 1.15rem; border-radius: 10px; background: #14171c; color: #f5f2eb; border: 1px solid var(--line); overflow-x: auto; font-size: .88rem; line-height: 1.55; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.75rem; font-size: .9rem; color: var(--muted); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
 .footer-links { display: flex; gap: 1.25rem; font-weight: 600; }
+.faq-section { margin-top: 2.75rem; padding-top: 2.25rem; border-top: 1px solid var(--line); }
+.faq-section h2 { margin: 0 0 .35rem; font-size: 1.45rem; }
+.faq-grid { margin-top: 1.15rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.faq-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; display: grid; gap: .45rem; align-content: start; }
+.faq-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.faq-card p { margin: 0; font-size: .94rem; color: var(--muted); }

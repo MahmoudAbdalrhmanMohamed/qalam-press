@@ -1,18 +1,26 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { useI18n } from "resuxjs/i18n"
-import { REPO_URL, SITE_URL, STUDIO_URL } from "~/shared/essays"
+import { REPO_URL, STUDIO_URL } from "~/shared/essays"
+import { buildQalamSeo } from "~/shared/seo"
 
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
 
-useSeoMeta({
+const seo = buildQalamSeo({
+  routeKey: "about",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "عن مجلة قلم | قلم للنشر التقني" : "About | Qalam Press",
   description: isAr.value
     ? "عن مجلة قلم للنشر التقني المفتوحة المصدر والمبنية بـ Resux."
     : "Editorial charter and open-source Resux architecture details for Qalam Press.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/about")}`
+  keywords: "About Qalam Press, editorial charter, Resux publishing, bilingual Arabic English engineering journal",
+  path: i18n.localePath("/about"),
+  ogImageAlt: isAr.value ? "عن مجلة قلم للنشر التقني" : "About Qalam Press — Editorial Charter"
 })
+
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>

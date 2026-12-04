@@ -3,6 +3,7 @@ import { computed, ref } from "vue"
 import { useI18n } from "resuxjs/i18n"
 import { copyTextImmediate } from "~/shared/clipboard"
 import { ESSAYS, SITE_URL } from "~/shared/essays"
+import { buildQalamSeo } from "~/shared/seo"
 
 const i18n = useI18n()
 const isAr = computed(() => i18n.locale.value === "ar")
@@ -14,13 +15,20 @@ function copyArticleUrl(id: string) {
   if (ok) copiedSlug.value = id
 }
 
-useSeoMeta({
+const seo = buildQalamSeo({
+  routeKey: "essays",
+  isAr: i18n.locale.value === "ar",
   title: isAr.value ? "المقالات الكاملة | قلم للنشر التقني" : "Full Essays | Qalam Press",
   description: isAr.value
     ? "نصوص هندسة الويب الطويلة بالعربية والإنجليزية حول الأداء وتصميم RTL."
     : "Full-length engineering essays on HTML-first architecture, zero-CLS layouts, Arabic RTL design, and machine-readable SEO.",
-  ogUrl: `${SITE_URL}${i18n.localePath("/essays")}`
+  keywords: "web engineering essays, HTML-first architecture, Arabic RTL layout, zero CLS, BlogPosting schema, Qalam Press",
+  path: i18n.localePath("/essays"),
+  ogImageAlt: isAr.value ? "المقالات الكاملة | قلم للنشر التقني" : "Qalam Press Full Engineering Essays"
 })
+
+useSeoMeta(seo.seoMeta)
+useHead(seo.head)
 </script>
 
 <template>
